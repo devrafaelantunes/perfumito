@@ -62,7 +62,7 @@ function go(t){tab=t;render();scrollTo(0,0)}
 function chips(k,opts){return `<div class="chips">${opts.map(o=>`<button class="chip ${f[k]==o?'on':''}" onclick="f.${k}='${o}';render()">${o}</button>`).join('')}</div>`}
 function list(){const q=f.q.toLowerCase();return D.filter(p=>(f.est=='Todas'||p.s.includes(f.est))&&(f.oc=='Todas'||p.o.includes(f.oc))&&(f.g=='Todos'||p.g==f.g)&&(!q||(p.n+' '+p.b+' '+p.t+' '+p.m+' '+p.ba+' '+p.fam).toLowerCase().includes(q)))}
 function render(){nav();const m=document.getElementById('m'),hx=document.getElementById('hx');
-document.getElementById('sub').textContent={col:'46 frascos na sua prateleira',hoje:'Escolha o clima e a ocasião',rank:'Fragrantica + Parfumo + Reddit + prêmios',ana:'O perfil da sua coleção'}[tab];
+document.getElementById('sub').textContent={col:'47 frascos na sua prateleira',hoje:'Escolha o clima e a ocasião',rank:'Fragrantica + Parfumo + Reddit + prêmios',ana:'O perfil da sua coleção'}[tab];
 if(tab=='col'){hx.innerHTML=`<input class="s" placeholder="Buscar nome ou nota (ex.: baunilha)" value="${esc(f.q)}" oninput="f.q=this.value;draw()">`+chips('est',['Todas','Calor','Meia-estação','Frio'])+chips('g',['Todos','Fresco','Doce','Tropical','Amadeirado'])+chips('oc',['Todas','Dia a dia','Trabalho','Noite','Encontro','Festa','Praia','Academia','Ocasião especial']);draw();return}
 hx.innerHTML='';
 if(tab=='hoje')m.innerHTML=`<div class="card"><h3>Qual usar hoje?</h3>
